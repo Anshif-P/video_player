@@ -1,17 +1,30 @@
 # noviindus_machine_task
 
-A new Flutter project.
+Flutter app implementing Noviindus machine task:
 
-## Getting Started
+- Login with `otp_verified` (country_code + phone) and store `access` token
+- Home: show categories (category_list) and feeds (home) with in-feed video player
+- Only one video plays at a time; controls include play/pause, seekbar, durations, fullscreen
+- Add Feed: pick MP4 video (<= 5 minutes), pick image, enter description, select multiple categories; upload with progress
+- My Feeds: authenticated list with pagination; reachable from profile icon in Home app bar
 
-This project is a starting point for a Flutter application.
+Tech: Flutter, Provider, http, video_player, image_picker, shared_preferences. Clean-ish feature-first structure under `lib/src`.
 
-A few resources to get you started if this is your first Flutter project:
+## Run
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+1) Flutter 3.19+ recommended
+2) Install deps: `flutter pub get`
+3) Run: `flutter run`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Build APK
+
+`flutter build apk --release`
+
+## Notes
+
+- Base URL: `https://frijo.noviindus.in/api/`
+- Endpoints used: `otp_verified` (POST), `category_list` (GET), `home` (GET), `my_feed` (GET/POST)
+- Token is stored in SharedPreferences. The Login screen defaults to `+91` / `8129466718` per brief.
+- Upload progress is tracked in real-time without extra packages using a custom MultipartRequest.
+
 # video_player
