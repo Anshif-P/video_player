@@ -5,12 +5,6 @@ class AuthResponse {
   AuthResponse({required this.access, this.refresh});
 
   factory AuthResponse.fromJson(Map<String, dynamic> json) {
-    // The backend may return any of the following shapes:
-    // 1) { "access": "...", "refresh": "..." }
-    // 2) { "token": "..." }
-    // 3) { "token": { "access": "...", "refresh": "..." } }
-    // 4) { "data": { "access": "...", "refresh": "..." } }
-    // 5) { "data": { "token": { "access": "...", ... } } }
     dynamic access = json['access'];
     dynamic refresh = json['refresh'];
     dynamic token = json['token'];
@@ -30,7 +24,9 @@ class AuthResponse {
     }
 
     final accessStr = access is String ? access : (access?.toString() ?? '');
-    final String? refreshStr = refresh is String ? refresh : (refresh is Map || refresh is List ? null : refresh?.toString());
+    final String? refreshStr = refresh is String
+        ? refresh
+        : (refresh is Map || refresh is List ? null : refresh?.toString());
 
     return AuthResponse(access: accessStr, refresh: refreshStr);
   }

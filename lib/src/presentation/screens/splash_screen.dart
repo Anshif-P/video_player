@@ -21,14 +21,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _decideNext() async {
     final auth = context.read<AuthProvider>();
-    // Ensure token is loaded from storage before navigating
+
     await auth.loadToken();
-    // Print token for debugging
-    // Note: this will appear in the debug console on app start
-    // Avoid leaving this in production if the token is sensitive.
-    // Use debugPrint to avoid truncation issues with long strings.
+
     debugPrint('Splash token: \\${auth.token ?? '(null)'}');
-    // If token is already loaded and valid, go home; otherwise go to login
     final route = auth.isLoggedIn ? AppRoutes.home : AppRoutes.login;
     if (!mounted) return;
     Navigator.pushReplacementNamed(context, route);
