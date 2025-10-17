@@ -14,8 +14,8 @@ class FeedRepositoryImpl implements domain_repo.FeedRepository {
   }
 
   @override
-  Future<List<FeedModel>> fetchHomeFeeds({String? token}) async {
-    return _remote.fetchHomeFeeds(token: token);
+  Future<List<FeedModel>> fetchHomeFeeds({String? token, List<int>? categoryIds}) async {
+    return _remote.fetchHomeFeeds(token: token, categoryIds: categoryIds);
   }
 
   @override

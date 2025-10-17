@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../../../../common/network/api_client.dart';
@@ -24,11 +25,22 @@ class FeedRemoteDataSource {
     return [];
   }
 
-  Future<List<FeedModel>> fetchHomeFeeds({String? token}) async {
+  Future<List<FeedModel>> fetchHomeFeeds({String? token, List<int>? categoryIds}) async {
     final headers = token != null && token.isNotEmpty
         ? {HttpHeaders.authorizationHeader: 'Bearer $token'}
         : null;
-    final json = await _client.get(ApiEndpoints.home, headers: headers);
+    final query = <String, dynamic>{};
+    if (categoryIds != null && categoryIds.isNotEmpty) {
+      // Support multiple possible API formats for category-based filtering.
+      query['category'] = jsonEncode(categoryIds);
+      query['category_id'] = categoryIds.join(',');
+      query['category_ids'] = categoryIds.join(',');
+    }
+    final json = await _client.get(
+      ApiEndpoints.home,
+      headers: headers,
+      query: query.isEmpty ? null : query,
+    );
 
     List<dynamic>? list;
     if (json is Map<String, dynamic>) {

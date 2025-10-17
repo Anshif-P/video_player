@@ -3,10 +3,16 @@ import 'package:flutter/material.dart';
 import '../../domain/entities/category.dart' as domain;
 
 class CategoryChips extends StatelessWidget {
-  const CategoryChips({super.key, required this.categories, this.onTap});
+  const CategoryChips({
+    super.key,
+    required this.categories,
+    this.onToggle,
+    this.selectedIds = const <int>{},
+  });
 
   final List<domain.Category> categories;
-  final void Function(domain.Category category)? onTap;
+  final void Function(int id)? onToggle;
+  final Set<int> selectedIds;
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +25,11 @@ class CategoryChips extends StatelessWidget {
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, i) {
           final c = categories[i];
-          return InkWell(
-            onTap: onTap == null ? null : () => onTap!(c),
-            child: Chip(label: Text(c.name)),
+          final selected = selectedIds.contains(c.id);
+          return FilterChip(
+            label: Text(c.name),
+            selected: selected,
+            onSelected: (_) => onToggle?.call(c.id),
           );
         },
       ),

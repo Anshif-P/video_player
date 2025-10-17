@@ -124,6 +124,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               ? const SizedBox.shrink()
                               : CategoryChips(
                                   categories: categories.items,
+                                  selectedIds: {...feedProv.categoryIds},
+                                  onToggle: (id) => context.read<HomeFeedProvider>().toggleCategory(id),
                                 ),
                         ),
                       ),

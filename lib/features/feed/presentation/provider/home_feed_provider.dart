@@ -4,7 +4,8 @@ import '../../domain/entities/feed.dart';
 import '../../domain/usecases/get_home_feeds.dart';
 
 class HomeFeedProvider extends ChangeNotifier {
-  HomeFeedProvider(this._getHome, {this.token});
+  HomeFeedProvider(this._getHome, {this.token, List<int>? categoryIds})
+      : _categoryIds = {...?categoryIds};
   final GetHomeFeedsUseCase _getHome;
   final String? token;
 
@@ -18,6 +19,9 @@ class HomeFeedProvider extends ChangeNotifier {
 
   int? _playingIndex;
   int? get playingIndex => _playingIndex;
+
+  final Set<int> _categoryIds;
+  List<int> get categoryIds => _categoryIds.toList(growable: false)..sort();
 
   bool _disposed = false;
 
@@ -36,7 +40,7 @@ class HomeFeedProvider extends ChangeNotifier {
       _loading = true;
       _error = null;
       _safeNotify();
-      _feeds = await _getHome(GetHomeFeedsParams(token: token));
+      _feeds = await _getHome(GetHomeFeedsParams(token: token, categoryIds: _categoryIds.isEmpty ? null : _categoryIds.toList()));
     } catch (e) {
       _error = e.toString();
     } finally {
@@ -49,5 +53,22 @@ class HomeFeedProvider extends ChangeNotifier {
     if (_playingIndex == index) return;
     _playingIndex = index;
     _safeNotify();
+  }
+
+  void toggleCategory(int id) {
+    if (_categoryIds.contains(id)) {
+      _categoryIds.remove(id);
+    } else {
+      _categoryIds.add(id);
+    }
+    _playingIndex = null;
+    fetch();
+  }
+
+  void clearCategories() {
+    if (_categoryIds.isEmpty) return;
+    _categoryIds.clear();
+    _playingIndex = null;
+    fetch();
   }
 }
