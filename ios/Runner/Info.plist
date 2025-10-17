@@ -20,8 +20,12 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
-	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
+<key>CFBundleVersion</key>
+<string>$(FLUTTER_BUILD_NUMBER)</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>This app needs access to your photo library to select images and videos for uploads.</string>
+<key>NSCameraUsageDescription</key>
+<string>This app may use your camera to record videos for uploads.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
